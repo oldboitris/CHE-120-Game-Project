@@ -237,10 +237,27 @@ while True:
 
     pygame.display.update()
 
-    if (pygame.sprite.groupcollide(bird_group, ground_group, False, False, pygame.sprite.collide_mask) or
-            pygame.sprite.groupcollide(bird_group, pipe_group, False, False, pygame.sprite.collide_mask)):
+#collision with ground
+if
+    pygame.sprite.groupcollide(bird_group, ground_group, False, False, pygame.sprite.collide_mask):
         pygame.mixer.music.load(hit)
         pygame.mixer.music.play()
         time.sleep(1)
         break
+
+#collision with pipe
+collision = False #we assume that there is no bad collision yet
+for pipe in pygame.sprite.spritecollide(bird, pipe_group, False, pygame.sprite.collide_mask):  #gets every pipe that is touching the bird
+    if bird.colour != pipe.colour_index: #checks if the birds colour is different from the pipes colour
+        collision = true #if it dosent match this marks it as a invalid collision
+        break #game ends
+
+if collision: #if an invalid collision was found 
+    pygame.mixer.music.load(hit) #it loads the hit sound
+    pygame.mixer.music.play() 
+    time.sleep(1) #waits for 1 second
+    break #game ends
+
+
+    
 
