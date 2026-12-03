@@ -39,12 +39,12 @@ class Bird(pygame.sprite.Sprite):
 
         sheet = pygame.image.load('assets/sprites/texture.png').convert_alpha() #this loads the spritesheet file
         
-       goose_coords_colours = {
-           "purple": (0, 0, 229, 307), #(x, y, width, height)
-           "blue": (0, 307, 223, 307), 
-           "yellow": (0, 614, 223, 307),
-           "green": (0, 921, 221, 307),
-           "orange": (0, 1228, 221, 307)
+        goose_coords_colours = {
+               "purple": (0, 0, 229, 307), #(x, y, width, height)
+               "blue": (0, 307, 223, 307), 
+               "yellow": (0, 614, 223, 307),
+               "green": (0, 921, 221, 307),
+               "orange": (0, 1228, 221, 307)
        }
         # set a target size to make them fit the flappy bird pipes
         target_size = (35, 48)
@@ -52,10 +52,10 @@ class Bird(pygame.sprite.Sprite):
         #now we have everything set up to define our geese, so we make a dictionary to slice and resize the sprites
         #
         self.sprites = {
-            colour: pygame.transform.scale(sheet.subsurface(coords), #This first part takes coords, crops out the excess and shrinks it down to the target size
-            for colour, coords in goose_coords_colours.items() #this part is a loop that grabs each item (colour) and repeats the value transformation for each sprite
-        }
-        
+            colour: pygame.transform.scale(sheet.subsurface(coords), target_size) #This first part takes coords, crops out the excess and shrinks it down to the target size
+            for colour, coords in goose_coords_colours.items()
+} #this part is a loop that grabs each item (colour) and repeats the value transformation for each sprite
+   
         self.speed = SPEED
 
         #pick a random colour upon starting up the game by turning each item from the self.sprites into a list, then picks one name randomly
@@ -237,9 +237,9 @@ while True:
         
     for pipe in pipe_group:
         if not pipe.passed and pipe.rect.right < bird.rect.left: #this checks if the pipe.passed function in the pipe class still reads false
-            for p in pipe group:
-            if p.rect.x == pipe.rect.x: #this loop makes sure that the passed switch is only flipped once, as the bird passes all pipe parts at the same time (since their x position is equal)
-                p.passed = True #this states that if we pass the x position of the pipe that we have passed the pipe
+            for p in pipe_group:
+                if p.rect.x == pipe.rect.x: #this loop makes sure that the passed switch is only flipped once, as the bird passes all pipe parts at the same time (since their x position is equal)
+                    p.passed = True #this states that if we pass the x position of the pipe that we have passed the pipe
             bird.change_colour() #this calls for the bird to change colour since we've passed the pipe
 
     bird_group.update()
@@ -258,4 +258,3 @@ while True:
         pygame.mixer.music.play()
         time.sleep(1)
         break
-
