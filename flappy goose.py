@@ -148,7 +148,7 @@ pygame.init()
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT)) 
 pygame.display.set_caption('Flappy Bird')  
 
-BACKGROUND = pygame.image.load('assets/sprites/background-day.png') 
+BACKGROUND = pygame.image.load('Screenshot_2026-12-03_sheet.png') 
 BACKGROUND = pygame.transform.scale(BACKGROUND, (SCREEN_WIDTH, SCREEN_HEIGHT)) 
 BEGIN_IMAGE = pygame.image.load('assets/sprites/message.png').convert_alpha() 
 
