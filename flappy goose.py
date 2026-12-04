@@ -122,11 +122,17 @@ class Pipe(pygame.sprite.Sprite):
 def is_off_screen(sprite): 
     return sprite.rect[0] < -(sprite.rect[2]) 
 
-def get_random_pipes(xpos): 
-    chosen_color = random.randint(0, NUM_SECTIONS - 1)
-    section_height = random.randint(150, 350)
-    pipe = Pipe(xpos, 0, section_height, chosen_color) 
-    return pipe
+def get_random_pipes(xpos):
+    sections = []
+    section_height = SCREEN_HEIGHT // NUM_SECTIONS  # 600 // 5 = 120px per color
+    color_order = list(range(NUM_SECTIONS))
+    random.shuffle(color_order)  # Randomize the vertical order of the 5 colors
+
+    for i, color_idx in enumerate(color_order):
+        ypos = i * section_height
+        sections.append(Pipe(xpos, ypos, section_height, color_idx))
+    
+    return sections
     
 
 pygame.init() 
@@ -158,6 +164,7 @@ while begin:
     for event in pygame.event.get():
         if event.type == QUIT:
             pygame.quit()
+            sys.exit()
         if event.type == KEYDOWN:
             if event.key == K_SPACE or event.key == K_UP:
                 bird.bump()
@@ -168,9 +175,11 @@ while begin:
     screen.blit(BEGIN_IMAGE, (120, 150))
 
     if is_off_screen(pipe_group.sprites()[0]):
-        pipe_group.remove(pipe_group.sprites()[0])
-        new_pipe = get_random_pipes(SCREEN_WIDTH * 2)
-        pipe_group.add(new_pipe)
+    # Remove all 5 sections of the front column
+        for _ in range(NUM_SECTIONS):
+            pipe_group.remove(pipe_group.sprites()[0])
+        for pipe in get_random_pipes(SCREEN_WIDTH * 2):
+            pipe_group.add(pipe)
 
     bird.begin()
     bird_group.draw(screen)
@@ -185,6 +194,7 @@ while True:
     for event in pygame.event.get():
         if event.type == QUIT:
             pygame.quit()
+            sys.exit()
         if event.type == KEYDOWN:
             if event.key == K_SPACE or event.key == K_UP:
                 bird.bump()
@@ -212,20 +222,20 @@ while True:
 
     pygame.display.update()
     
-# Map string colors to your column index numbers (0 to 4)
-color_map = {"yellow": 0, "orange": 1, "green": 2, "blue": 3, "purple": 4}
-bird_color_index = color_map.get(bird.colour, -1)
-
-# Check floor collision or non-matching pipe collision
-pipe_hit = pygame.sprite.spritecollideany(bird, pipe_group, pygame.sprite.collide_mask)
-collision_detected = bird.rect.bottom >= SCREEN_HEIGHT
-
-if pipe_hit:
-    # Only trigger game over if the pipe's color index doesn't match the bird's color index
-    if pipe_hit.color_index != bird_color_index:
-        collision_detected = True
-
-if collision_detected:
-    hit_sound.play()
-    time.sleep(1)
-    break
+    # Map string colors to your column index numbers (0 to 4)
+    color_map = {"yellow": 0, "orange": 1, "green": 2, "blue": 3, "purple": 4}
+    bird_color_index = color_map.get(bird.colour, -1)
+    
+    # Check floor collision or non-matching pipe collision
+    pipe_hit = pygame.sprite.spritecollideany(bird, pipe_group, pygame.sprite.collide_mask)
+    collision_detected = bird.rect.bottom >= SCREEN_HEIGHT
+    
+    if pipe_hit:
+        # Only trigger game over if the pipe's color index doesn't match the bird's color index
+        if pipe_hit.color_index != bird_color_index:
+            collision_detected = True
+    
+    if collision_detected:
+        hit_sound.play()
+        time.sleep(1)
+        break
