@@ -1,4 +1,4 @@
-import pygame, random, time
+import pygame, random, time, sys
 from pygame.locals import * 
 
 #VARIABLES
@@ -203,9 +203,10 @@ while True:
     screen.blit(BACKGROUND, (0, 0))
 
     if is_off_screen(pipe_group.sprites()[0]):
-      pipe_group.remove(pipe_group.sprites()[0])
-      new_pipe = get_random_pipes(SCREEN_WIDTH * 2)
-      pipe_group.add(new_pipe)
+        for _ in range(NUM_SECTIONS):
+            pipe_group.remove(pipe_group.sprites()[0])
+        for pipe in get_random_pipes(SCREEN_WIDTH * 2):
+            pipe_group.add(pipe)
     
     for pipe in pipe_group:
         if not pipe.passed and pipe.rect.right < bird.rect.left: #this checks if the pipe.passed function in the pipe class still reads false
@@ -227,13 +228,14 @@ while True:
     bird_color_index = color_map.get(bird.colour, -1)
     
     # Check floor collision or non-matching pipe collision
-    pipe_hit = pygame.sprite.spritecollideany(bird, pipe_group, pygame.sprite.collide_mask)
+    pipes_hit = pygame.sprite.spritecollide(bird, pipe_group, False, pygame.sprite.collide_mask)
     collision_detected = bird.rect.bottom >= SCREEN_HEIGHT
     
-    if pipe_hit:
-        # Only trigger game over if the pipe's color index doesn't match the bird's color index
+    for pipe_hit in pipes_hit:
+        # Trigger game over if ANY touched pipe section doesn't match the bird's color
         if pipe_hit.color_index != bird_color_index:
             collision_detected = True
+            break
     
     if collision_detected:
         hit_sound.play()
