@@ -118,22 +118,6 @@ class Pipe(pygame.sprite.Sprite):
         # Move this column piece to the left at GAME_SPEED
         self.rect[0] -= GAME_SPEED
 
-    
-""" no need Ground        
-class Ground(pygame.sprite.Sprite): 
-    
-    def __init__(self, xpos): 
-        pygame.sprite.Sprite.__init__(self) 
-        self.image = pygame.image.load('assets/sprites/base.png').convert_alpha() 
-        self.image = pygame.transform.scale(self.image, (GROUND_WIDTH, GROUND_HEIGHT)) 
-        self.mask = pygame.mask.from_surface(self.image) 
-
-        self.rect = self.image.get_rect() 
-        self.rect[0] = xpos 
-        self.rect[1] = SCREEN_HEIGHT - GROUND_HEIGHT 
-    def update(self): 
-        self.rect[0] -= GAME_SPEED 
-"""
 
 def is_off_screen(sprite): 
     return sprite.rect[0] < -(sprite.rect[2]) 
@@ -144,13 +128,6 @@ def get_random_pipes(xpos):
     pipe = Pipe(xpos, 0, section_height, chosen_color) 
     return pipe
     
-""" no need, this the old code
-def get_random_pipes(xpos): 
-    size = random.randint(100, 300) 
-    pipe = Pipe(False, xpos, size) 
-    pipe_inverted = Pipe(True, xpos, SCREEN_HEIGHT - size - PIPE_GAP) 
-    return pipe, pipe_inverted 
-"""
 
 pygame.init() 
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT)) 
@@ -163,25 +140,11 @@ BEGIN_IMAGE = pygame.image.load('tap to flap png.png').convert_alpha()
 bird_group = pygame.sprite.Group() 
 bird = Bird() 
 bird_group.add(bird) 
-""" removing everything related to ground
-ground_group = pygame.sprite.Group() 
 
-for i in range (2): 
-    ground = Ground(GROUND_WIDTH * i) 
-    ground_group.add(ground)
-"""
 pipe_group = pygame.sprite.Group()
 for i in range (2):
     pipe = get_random_pipes(SCREEN_WIDTH * i + 800)
     pipe_group.add(pipe)
-
-""" No need 2 pipes
-pipe_group = pygame.sprite.Group()
-for i in range (2):
-    pipes = get_random_pipes(SCREEN_WIDTH * i + 800)
-    pipe_group.add(pipes[0])
-    pipe_group.add(pipes[1])
-"""
 
 
 clock = pygame.time.Clock()
@@ -208,18 +171,9 @@ while begin:
         pipe_group.remove(pipe_group.sprites()[0])
         new_pipe = get_random_pipes(SCREEN_WIDTH * 2)
         pipe_group.add(new_pipe)
-"""
-    if is_off_screen(ground_group.sprites()[0]):
-        ground_group.remove(ground_group.sprites()[0])
 
-        new_ground = Ground(GROUND_WIDTH - 20)
-        ground_group.add(new_ground)
-"""
     bird.begin()
-#    ground_group.update()
-
     bird_group.draw(screen)
-#    ground_group.draw(screen)
 
     pygame.display.update()
 
@@ -242,22 +196,6 @@ while True:
       pipe_group.remove(pipe_group.sprites()[0])
       new_pipe = get_random_pipes(SCREEN_WIDTH * 2)
       pipe_group.add(new_pipe)
-        
-    """
-    if is_off_screen(ground_group.sprites()[0]):
-        ground_group.remove(ground_group.sprites()[0])
-        new_ground = Ground(GROUND_WIDTH - 20)
-        ground_group.add(new_ground)
-
-    if is_off_screen(pipe_group.sprites()[0]):
-        pipe_group.remove(pipe_group.sprites()[0])
-        pipe_group.remove(pipe_group.sprites()[0])
-
-        pipes = get_random_pipes(SCREEN_WIDTH * 2)
-
-        pipe_group.add(pipes[0])
-        pipe_group.add(pipes[1])
-    """ 
     
     for pipe in pipe_group:
         if not pipe.passed and pipe.rect.right < bird.rect.left: #this checks if the pipe.passed function in the pipe class still reads false
@@ -267,12 +205,10 @@ while True:
             bird.change_colour() #this calls for the bird to change colour since we've passed the pipe
 
     bird_group.update()
-    ground_group.update()
     pipe_group.update()
 
     bird_group.draw(screen)
     pipe_group.draw(screen)
-    ground_group.draw(screen)
 
     pygame.display.update()
     
@@ -281,12 +217,3 @@ while True:
         hit_sound.play()
         time.sleep(1)
         break
-    
-""" old code
-    if (pygame.sprite.groupcollide(bird_group, ground_group, False, False, pygame.sprite.collide_mask) or
-            pygame.sprite.groupcollide(bird_group, pipe_group, False, False, pygame.sprite.collide_mask)):
-        pygame.mixer.music.load(hit)
-        pygame.mixer.music.play()
-        time.sleep(1)
-        break
-"""
