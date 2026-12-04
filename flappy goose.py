@@ -198,8 +198,7 @@ while begin:
         if event.type == KEYDOWN:
             if event.key == K_SPACE or event.key == K_UP:
                 bird.bump()
-                pygame.mixer.music.load(wing)
-                pygame.mixer.music.play()
+                wing_sound.play()
                 begin = False
 
     screen.blit(BACKGROUND, (0, 0))
@@ -217,10 +216,10 @@ while begin:
         ground_group.add(new_ground)
 """
     bird.begin()
-    ground_group.update()
+#    ground_group.update()
 
     bird_group.draw(screen)
-    ground_group.draw(screen)
+#    ground_group.draw(screen)
 
     pygame.display.update()
 
@@ -235,14 +234,18 @@ while True:
         if event.type == KEYDOWN:
             if event.key == K_SPACE or event.key == K_UP:
                 bird.bump()
-                pygame.mixer.music.load(wing)
-                pygame.mixer.music.play()
+                wing_sound.play()
 
     screen.blit(BACKGROUND, (0, 0))
 
+    if is_off_screen(pipe_group.sprites()[0]):
+      pipe_group.remove(pipe_group.sprites()[0])
+      new_pipe = get_random_pipes(SCREEN_WIDTH * 2)
+      pipe_group.add(new_pipe)
+        
+    """
     if is_off_screen(ground_group.sprites()[0]):
         ground_group.remove(ground_group.sprites()[0])
-
         new_ground = Ground(GROUND_WIDTH - 20)
         ground_group.add(new_ground)
 
@@ -254,7 +257,8 @@ while True:
 
         pipe_group.add(pipes[0])
         pipe_group.add(pipes[1])
-        
+    """ 
+    
     for pipe in pipe_group:
         if not pipe.passed and pipe.rect.right < bird.rect.left: #this checks if the pipe.passed function in the pipe class still reads false
             for p in pipe_group:
