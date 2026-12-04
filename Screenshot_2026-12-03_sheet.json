@@ -1,0 +1,38 @@
+{
+  "frames": [
+    {
+      "filename": "Screenshot 2026-12-03 201406.png",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1126,
+        "h": 627
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1126,
+        "h": 627
+      },
+      "sourceSize": {
+        "w": 1126,
+        "h": 627
+      }
+    }
+  ],
+  "meta": {
+    "app": "SpriteLab sprite sheet maker",
+    "version": "1",
+    "image": "Screenshot_2026-12-03_sheet.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1126,
+      "h": 627
+    },
+    "scale": "1",
+    "layout": "horizontal",
+    "padding": 0
+  }
+}
