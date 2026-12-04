@@ -138,6 +138,9 @@ def get_random_pipes(xpos):
     
 
 pygame.init() 
+score = 0
+pygame.font.init()
+font = pygame.font.SysFont(None, 48)  # Uses the default system font at size 48
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT)) 
 pygame.display.set_caption('Flappy Bird')  
 
@@ -216,6 +219,7 @@ while True:
                 if p.rect.x == pipe.rect.x: #this loop makes sure that the passed switch is only flipped once, as the bird passes all pipe parts at the same time (since their x position is equal)
                     p.passed = True #this states that if we pass the x position of the pipe that we have passed the pipe
             bird.change_colour() #this calls for the bird to change colour since we've passed the pipe
+            score += 1 # updates score
 
     bird_group.update()
     pipe_group.update()
@@ -224,6 +228,10 @@ while True:
     pipe_group.draw(screen)
 
     pygame.display.update()
+    # create score as text
+    score_surface = font.render(str(score), True, (255, 255, 255))
+    # Draw score counter centered near the top (y = 50)
+    screen.blit(score_surface, (SCREEN_WIDTH // 2 - score_surface.get_width() // 2, 50))
     
     # Map string colors to your column index numbers (0 to 4)
     color_map = {"yellow": 0, "orange": 1, "green": 2, "blue": 3, "purple": 4}
