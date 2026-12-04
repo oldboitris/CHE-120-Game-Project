@@ -27,7 +27,7 @@ NUM_SECTIONS = len(COLUMN_SPRITES) #
 
 #removing PIPE_GAP since no more gap. 
 wing = 'assets/audio/wing.wav' 
-hit = 'assets/audio/hit.wav' 
+hit = 'assets/audio/hit.ogg' 
 
 pygame.mixer.init() 
 wing_sound = pygame.mixer.Sound(wing)
