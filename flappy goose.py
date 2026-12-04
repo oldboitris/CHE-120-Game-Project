@@ -78,6 +78,11 @@ class Bird(pygame.sprite.Sprite):
         #UPDATE HEIGHT
         self.rect[1] += self.speed 
 
+        # Prevent flying above the top of the screen
+        if self.rect[1] < 0:
+            self.rect[1] = 0
+            self.speed = 0  # jump speed is 0 at ceiling so bird can jump but never jump over
+    
     def bump(self): #This section makes our goose jump up when the spacebar is pressed, we want to keep this function exactly as is 
         self.speed = -SPEED 
 
