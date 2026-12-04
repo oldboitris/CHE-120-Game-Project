@@ -30,8 +30,8 @@ wing = 'assets/audio/wing.wav'
 hit = 'assets/audio/hit.wav' 
 
 pygame.mixer.init() 
-wing_sound = pygame.mixer.Sound(wing_path)
-hit_sound = pygame.mixer.Sound(hit_path)
+wing_sound = pygame.mixer.Sound(wing)
+hit_sound = pygame.mixer.Sound(hit)
 
 class Bird(pygame.sprite.Sprite): 
 
@@ -170,13 +170,18 @@ for i in range (2):
     ground = Ground(GROUND_WIDTH * i) 
     ground_group.add(ground)
 """
+pipe_group = pygame.sprite.Group()
+for i in range (2):
+    pipe = get_random_pipes(SCREEN_WIDTH * i + 800)
+    pipe_group.add(pipe)
 
+""" No need 2 pipes
 pipe_group = pygame.sprite.Group()
 for i in range (2):
     pipes = get_random_pipes(SCREEN_WIDTH * i + 800)
     pipe_group.add(pipes[0])
     pipe_group.add(pipes[1])
-
+"""
 
 
 clock = pygame.time.Clock()
@@ -200,12 +205,17 @@ while begin:
     screen.blit(BACKGROUND, (0, 0))
     screen.blit(BEGIN_IMAGE, (120, 150))
 
+    if is_off_screen(pipe_group.sprites()[0]):
+        pipe_group.remove(pipe_group.sprites()[0])
+        new_pipe = get_random_pipes(SCREEN_WIDTH * 2)
+        pipe_group.add(new_pipe)
+"""
     if is_off_screen(ground_group.sprites()[0]):
         ground_group.remove(ground_group.sprites()[0])
 
         new_ground = Ground(GROUND_WIDTH - 20)
         ground_group.add(new_ground)
-
+"""
     bird.begin()
     ground_group.update()
 
@@ -264,9 +274,9 @@ while True:
     
     if (bird.rect.bottom >= SCREEN_HEIGHT or 
         pygame.sprite.groupcollide(bird_group, pipe_group, False, False, pygame.sprite.collide_mask)):
-    hit_sound.play()
-    time.sleep(1)
-    break
+        hit_sound.play()
+        time.sleep(1)
+        break
     
 """ old code
     if (pygame.sprite.groupcollide(bird_group, ground_group, False, False, pygame.sprite.collide_mask) or
