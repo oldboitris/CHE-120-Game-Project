@@ -150,7 +150,7 @@ pygame.display.set_caption('Flappy Bird')
 
 BACKGROUND = pygame.image.load('Screenshot_2026-12-03_sheet.png') 
 BACKGROUND = pygame.transform.scale(BACKGROUND, (SCREEN_WIDTH, SCREEN_HEIGHT)) 
-BEGIN_IMAGE = pygame.image.load('assets/sprites/message.png').convert_alpha() 
+BEGIN_IMAGE = pygame.image.load('tap to flap png.png').convert_alpha() 
 
 bird_group = pygame.sprite.Group() 
 bird = Bird() 
