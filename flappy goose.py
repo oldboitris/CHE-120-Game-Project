@@ -30,7 +30,8 @@ wing = 'assets/audio/wing.wav'
 hit = 'assets/audio/hit.wav' 
 
 pygame.mixer.init() 
-
+wing_sound = pygame.mixer.Sound(wing_path)
+hit_sound = pygame.mixer.Sound(hit_path)
 
 class Bird(pygame.sprite.Sprite): 
 
@@ -118,7 +119,7 @@ class Pipe(pygame.sprite.Sprite):
         self.rect[0] -= GAME_SPEED
 
     
-        
+""" no need Ground        
 class Ground(pygame.sprite.Sprite): 
     
     def __init__(self, xpos): 
@@ -132,17 +133,24 @@ class Ground(pygame.sprite.Sprite):
         self.rect[1] = SCREEN_HEIGHT - GROUND_HEIGHT 
     def update(self): 
         self.rect[0] -= GAME_SPEED 
-
+"""
 
 def is_off_screen(sprite): 
     return sprite.rect[0] < -(sprite.rect[2]) 
 
 def get_random_pipes(xpos): 
+    chosen_color = random.randint(0, NUM_SECTIONS - 1)
+    section_height = random.randint(150, 350)
+    pipe = Pipe(xpos, 0, section_height, chosen_color) 
+    return pipe
+    
+""" no need, this the old code
+def get_random_pipes(xpos): 
     size = random.randint(100, 300) 
     pipe = Pipe(False, xpos, size) 
     pipe_inverted = Pipe(True, xpos, SCREEN_HEIGHT - size - PIPE_GAP) 
     return pipe, pipe_inverted 
-
+"""
 
 pygame.init() 
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT)) 
@@ -155,11 +163,13 @@ BEGIN_IMAGE = pygame.image.load('tap to flap png.png').convert_alpha()
 bird_group = pygame.sprite.Group() 
 bird = Bird() 
 bird_group.add(bird) 
+""" removing everything related to ground
 ground_group = pygame.sprite.Group() 
 
 for i in range (2): 
     ground = Ground(GROUND_WIDTH * i) 
     ground_group.add(ground)
+"""
 
 pipe_group = pygame.sprite.Group()
 for i in range (2):
@@ -251,10 +261,18 @@ while True:
     ground_group.draw(screen)
 
     pygame.display.update()
-
+    
+    if (bird.rect.bottom >= SCREEN_HEIGHT or 
+        pygame.sprite.groupcollide(bird_group, pipe_group, False, False, pygame.sprite.collide_mask)):
+    hit_sound.play()
+    time.sleep(1)
+    break
+    
+""" old code
     if (pygame.sprite.groupcollide(bird_group, ground_group, False, False, pygame.sprite.collide_mask) or
             pygame.sprite.groupcollide(bird_group, pipe_group, False, False, pygame.sprite.collide_mask)):
         pygame.mixer.music.load(hit)
         pygame.mixer.music.play()
         time.sleep(1)
         break
+"""
