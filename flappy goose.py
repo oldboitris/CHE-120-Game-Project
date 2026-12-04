@@ -2,14 +2,11 @@ import pygame, random, time, sys
 from pygame.locals import * 
 
 #VARIABLES
-SCREEN_WIDTH = 400 
+SCREEN_WIDTH = 900 
 SCREEN_HEIGHT = 600 
-SPEED = 20 
+SPEED = 13 
 GRAVITY = 2.5 
 GAME_SPEED = 15 
-
-GROUND_WIDTH = 2 * SCREEN_WIDTH 
-GROUND_HEIGHT= 100 
 
 PIPE_WIDTH = 80 
 PIPE_HEIGHT = 500
