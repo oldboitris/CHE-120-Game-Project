@@ -212,8 +212,20 @@ while True:
 
     pygame.display.update()
     
-    if (bird.rect.bottom >= SCREEN_HEIGHT or 
-        pygame.sprite.groupcollide(bird_group, pipe_group, False, False, pygame.sprite.collide_mask)):
-        hit_sound.play()
-        time.sleep(1)
-        break
+# Map string colors to your column index numbers (0 to 4)
+color_map = {"yellow": 0, "orange": 1, "green": 2, "blue": 3, "purple": 4}
+bird_color_index = color_map.get(bird.colour, -1)
+
+# Check floor collision or non-matching pipe collision
+pipe_hit = pygame.sprite.spritecollideany(bird, pipe_group, pygame.sprite.collide_mask)
+collision_detected = bird.rect.bottom >= SCREEN_HEIGHT
+
+if pipe_hit:
+    # Only trigger game over if the pipe's color index doesn't match the bird's color index
+    if pipe_hit.color_index != bird_color_index:
+        collision_detected = True
+
+if collision_detected:
+    hit_sound.play()
+    time.sleep(1)
+    break
