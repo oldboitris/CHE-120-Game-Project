@@ -227,12 +227,13 @@ while True:
     bird_group.draw(screen)
     pipe_group.draw(screen)
 
-    pygame.display.update()
     # create score as text
     score_surface = font.render(str(score), True, (255, 255, 255))
     # Draw score counter centered near the top (y = 50)
     screen.blit(score_surface, (SCREEN_WIDTH // 2 - score_surface.get_width() // 2, 50))
     
+    pygame.display.update()
+
     # Map string colors to your column index numbers (0 to 4)
     color_map = {"yellow": 0, "orange": 1, "green": 2, "blue": 3, "purple": 4}
     bird_color_index = color_map.get(bird.colour, -1)
