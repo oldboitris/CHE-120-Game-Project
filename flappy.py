@@ -151,88 +151,86 @@ for i in range (2):
     pipe_group.add(pipes[0])
     pipe_group.add(pipes[1])
 
+clock = pygame.time.Clock()  # Creates a clock to control the frame rate
+
+begin = True  # Keeps the starting screen active
+
+while begin:  # Runs the starting screen loop
+
+    clock.tick(15)  # Limits the game to 15 frames per second
+
+    for event in pygame.event.get():  # Checks for player inputs
+        if event.type == QUIT:  # Checks if the window is closed
+            pygame.quit()  # Closes Pygame
+        if event.type == KEYDOWN:  # Detects a key press
+            if event.key == K_SPACE or event.key == K_UP:  # Checks for space or up arrow
+                bird.bump()  # Makes the bird jump
+                pygame.mixer.music.load(wing)  # Loads the wing sound
+                pygame.mixer.music.play()  # Plays the wing sound
+                begin = False  # Ends the starting screen
+
+    screen.blit(BACKGROUND, (0, 0))  # Displays the background
+    screen.blit(BEGIN_IMAGE, (120, 150))  # Displays the starting image
+
+    if is_off_screen(ground_group.sprites()[0]):  # Checks if the ground is off screen
+        ground_group.remove(ground_group.sprites()[0])  # Removes the old ground
+
+        new_ground = Ground(GROUND_WIDTH - 20)  # Creates a new ground sprite
+        ground_group.add(new_ground)  # Adds the new ground to the group
+
+    bird.begin()  # Updates the bird's starting animation
+    ground_group.update()  # Updates the ground position
+
+    bird_group.draw(screen)  # Draws the bird on the screen
+    ground_group.draw(screen)  # Draws the ground on the screen
+
+    pygame.display.update()  # Refreshes the display
 
 
-clock = pygame.time.Clock()
+while True:  # Runs the main gameplay loop
 
-begin = True
+    clock.tick(15)  # Maintains a frame rate of 15 FPS
 
-while begin:
+    for event in pygame.event.get():  # Checks for player inputs
+        if event.type == QUIT:  # Checks if the player closes the window
+            pygame.quit()  # Closes Pygame
+        if event.type == KEYDOWN:  # Detects a key press
+            if event.key == K_SPACE or event.key == K_UP:  # Checks for jump controls
+                bird.bump()  # Moves the bird upwards
+                pygame.mixer.music.load(wing)  # Loads the wing sound
+                pygame.mixer.music.play()  # Plays the wing sound
 
-    clock.tick(15)
+    screen.blit(BACKGROUND, (0, 0))  # Draws the background
 
-    for event in pygame.event.get():
-        if event.type == QUIT:
-            pygame.quit()
-        if event.type == KEYDOWN:
-            if event.key == K_SPACE or event.key == K_UP:
-                bird.bump()
-                pygame.mixer.music.load(wing)
-                pygame.mixer.music.play()
-                begin = False
+    if is_off_screen(ground_group.sprites()[0]):  # Checks if the ground is off screen
+        ground_group.remove(ground_group.sprites()[0])  # Removes the old ground
 
-    screen.blit(BACKGROUND, (0, 0))
-    screen.blit(BEGIN_IMAGE, (120, 150))
+        new_ground = Ground(GROUND_WIDTH - 20)  # Creates another ground sprite
+        ground_group.add(new_ground)  # Adds it to maintain continuous scrolling
 
-    if is_off_screen(ground_group.sprites()[0]):
-        ground_group.remove(ground_group.sprites()[0])
+    if is_off_screen(pipe_group.sprites()[0]):  # Checks if the pipes are off screen
+        pipe_group.remove(pipe_group.sprites()[0])  # Removes the first pipe
+        pipe_group.remove(pipe_group.sprites()[0])  # Removes the second pipe
 
-        new_ground = Ground(GROUND_WIDTH - 20)
-        ground_group.add(new_ground)
+        pipes = get_random_pipes(SCREEN_WIDTH * 2)  # Generates a new random pipe pair
 
-    bird.begin()
-    ground_group.update()
+        pipe_group.add(pipes[0])  # Adds the first new pipe
+        pipe_group.add(pipes[1])  # Adds the second new pipe
 
-    bird_group.draw(screen)
-    ground_group.draw(screen)
+    bird_group.update()  # Updates the bird's position
+    ground_group.update()  # Updates the ground's position
+    pipe_group.update()  # Updates the pipes' positions
 
-    pygame.display.update()
+    bird_group.draw(screen)  # Displays the bird
+    pipe_group.draw(screen)  # Displays the pipes
+    ground_group.draw(screen)  # Displays the ground
 
+    pygame.display.update()  # Refreshes the game display
 
-while True:
-
-    clock.tick(15)
-
-    for event in pygame.event.get():
-        if event.type == QUIT:
-            pygame.quit()
-        if event.type == KEYDOWN:
-            if event.key == K_SPACE or event.key == K_UP:
-                bird.bump()
-                pygame.mixer.music.load(wing)
-                pygame.mixer.music.play()
-
-    screen.blit(BACKGROUND, (0, 0))
-
-    if is_off_screen(ground_group.sprites()[0]):
-        ground_group.remove(ground_group.sprites()[0])
-
-        new_ground = Ground(GROUND_WIDTH - 20)
-        ground_group.add(new_ground)
-
-    if is_off_screen(pipe_group.sprites()[0]):
-        pipe_group.remove(pipe_group.sprites()[0])
-        pipe_group.remove(pipe_group.sprites()[0])
-
-        pipes = get_random_pipes(SCREEN_WIDTH * 2)
-
-        pipe_group.add(pipes[0])
-        pipe_group.add(pipes[1])
-
-    bird_group.update()
-    ground_group.update()
-    pipe_group.update()
-
-    bird_group.draw(screen)
-    pipe_group.draw(screen)
-    ground_group.draw(screen)
-
-    pygame.display.update()
-
-    if (pygame.sprite.groupcollide(bird_group, ground_group, False, False, pygame.sprite.collide_mask) or
-            pygame.sprite.groupcollide(bird_group, pipe_group, False, False, pygame.sprite.collide_mask)):
-        pygame.mixer.music.load(hit)
-        pygame.mixer.music.play()
-        time.sleep(1)
-        break
+    if (pygame.sprite.groupcollide(bird_group, ground_group, False, False, pygame.sprite.collide_mask) or  # Checks for ground collision
+            pygame.sprite.groupcollide(bird_group, pipe_group, False, False, pygame.sprite.collide_mask)):  # Checks for pipe collision
+        pygame.mixer.music.load(hit)  # Loads the collision sound
+        pygame.mixer.music.play()  # Plays the collision sound
+        time.sleep(1)  # Waits one second before ending the game
+        break  # Exits the main gameplay loop
 
