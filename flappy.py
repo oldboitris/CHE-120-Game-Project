@@ -159,7 +159,7 @@ while begin:  # Runs the starting screen loop
 
     clock.tick(15)  # Limits the game to 15 frames per second
 
-    for event in pygame.event.get():  # Checks for player inputs
+    for event in pygame.event.get():  # Checks for player inputs [KE]
         if event.type == QUIT:  # Checks if the window is closed
             pygame.quit()  # Closes Pygame
         if event.type == KEYDOWN:  # Detects a key press
@@ -172,13 +172,13 @@ while begin:  # Runs the starting screen loop
     screen.blit(BACKGROUND, (0, 0))  # Displays the background
     screen.blit(BEGIN_IMAGE, (120, 150))  # Displays the starting image
 
-    if is_off_screen(ground_group.sprites()[0]):  # Checks if the ground is off screen
+    if is_off_screen(ground_group.sprites()[0]):  # Checks if the ground is off screen [KA]
         ground_group.remove(ground_group.sprites()[0])  # Removes the old ground
 
         new_ground = Ground(GROUND_WIDTH - 20)  # Creates a new ground sprite
         ground_group.add(new_ground)  # Adds the new ground to the group
 
-    bird.begin()  # Updates the bird's starting animation
+    bird.begin()  # Updates the bird's starting animation [KA]
     ground_group.update()  # Updates the ground position
 
     bird_group.draw(screen)  # Draws the bird on the screen
@@ -191,7 +191,7 @@ while True:  # Runs the main gameplay loop
 
     clock.tick(15)  # Maintains a frame rate of 15 FPS
 
-    for event in pygame.event.get():  # Checks for player inputs
+    for event in pygame.event.get():  # Checks for player inputs [KA]
         if event.type == QUIT:  # Checks if the player closes the window
             pygame.quit()  # Closes Pygame
         if event.type == KEYDOWN:  # Detects a key press
@@ -202,32 +202,32 @@ while True:  # Runs the main gameplay loop
 
     screen.blit(BACKGROUND, (0, 0))  # Draws the background
 
-    if is_off_screen(ground_group.sprites()[0]):  # Checks if the ground is off screen
+    if is_off_screen(ground_group.sprites()[0]):  # Checks if the ground is off screen [KE]
         ground_group.remove(ground_group.sprites()[0])  # Removes the old ground
 
         new_ground = Ground(GROUND_WIDTH - 20)  # Creates another ground sprite
         ground_group.add(new_ground)  # Adds it to maintain continuous scrolling
 
-    if is_off_screen(pipe_group.sprites()[0]):  # Checks if the pipes are off screen
+    if is_off_screen(pipe_group.sprites()[0]):  # Checks if the pipes are off screen [KE]
         pipe_group.remove(pipe_group.sprites()[0])  # Removes the first pipe
         pipe_group.remove(pipe_group.sprites()[0])  # Removes the second pipe
 
         pipes = get_random_pipes(SCREEN_WIDTH * 2)  # Generates a new random pipe pair
 
-        pipe_group.add(pipes[0])  # Adds the first new pipe
+        pipe_group.add(pipes[0])  # Adds the first new pipe [KE]
         pipe_group.add(pipes[1])  # Adds the second new pipe
 
-    bird_group.update()  # Updates the bird's position
+    bird_group.update()  # Updates the bird's position [KA]
     ground_group.update()  # Updates the ground's position
     pipe_group.update()  # Updates the pipes' positions
 
-    bird_group.draw(screen)  # Displays the bird
+    bird_group.draw(screen)  # Displays the bird [KA]
     pipe_group.draw(screen)  # Displays the pipes
     ground_group.draw(screen)  # Displays the ground
 
     pygame.display.update()  # Refreshes the game display
 
-    if (pygame.sprite.groupcollide(bird_group, ground_group, False, False, pygame.sprite.collide_mask) or  # Checks for ground collision
+    if (pygame.sprite.groupcollide(bird_group, ground_group, False, False, pygame.sprite.collide_mask) or  # Checks for ground collision [KE]
             pygame.sprite.groupcollide(bird_group, pipe_group, False, False, pygame.sprite.collide_mask)):  # Checks for pipe collision
         pygame.mixer.music.load(hit)  # Loads the collision sound
         pygame.mixer.music.play()  # Plays the collision sound
